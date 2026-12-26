@@ -15,7 +15,7 @@ $inisial    = strtoupper(mb_substr(trim($namaUser) !== '' ? trim($namaUser) : 'U
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="<?= base_url('assets/literia.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/literia.css?v=3') ?>">
 </head>
 <body>
 
@@ -121,6 +121,16 @@ $inisial    = strtoupper(mb_substr(trim($namaUser) !== '' ? trim($namaUser) : 'U
 </footer>
 
 <script>
+    // Tombol menu halaman yang sedang dibuka dibuat menyala
+    var bersih = function (p) { return p.replace('/index.php', '').replace(/\/+$/, '') || '/'; };
+    var sekarang = bersih(location.pathname);
+
+    document.querySelectorAll('.nav-links a, .nav-actions a.btn').forEach(function (a) {
+        var tujuan = bersih(a.pathname);
+        if (sekarang === tujuan || (tujuan !== '/' && sekarang.indexOf(tujuan + '/') === 0)) {
+            a.classList.add('on');
+        }
+    });
     // Menu hamburger (HP/tablet)
     document.getElementById('navToggle').addEventListener('click', function () {
         document.getElementById('navCollapse').classList.toggle('open');

@@ -38,7 +38,9 @@
     <section class="section">
         <div class="section-head">
             <h2>Harga Terbaik</h2>
-            <a href="<?= site_url('katalog') . '?urut=termurah' ?>">Lihat semua</a>
+            <a class="btn btn-outline btn-sm" href="<?= site_url('katalog') . '?urut=termurah' ?>">
+                Lihat semua <i class="bi bi-arrow-right"></i>
+            </a>
         </div>
         <div class="book-grid">
             <?php foreach ($termurah as $b): ?>
@@ -50,7 +52,9 @@
     <section class="section">
         <div class="section-head">
             <h2>Buku Terbaru</h2>
-            <a href="<?= site_url('katalog') ?>">Lihat semua</a>
+            <a class="btn btn-outline btn-sm" href="<?= site_url('katalog') ?>">
+                Lihat semua <i class="bi bi-arrow-right"></i>
+            </a>
         </div>
         <div class="book-grid">
             <?php foreach ($terbaru as $b): ?>

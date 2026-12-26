@@ -7,7 +7,6 @@ $waAdmin    = ! empty($admin['telepon']) ? (string) $admin['telepon'] : $waFallb
 
 $kontak = [
     'email'    => 'halo@literia.test',
-    'telepon'  => $waAdmin,
     'whatsapp' => $waAdmin,
     'alamat'   => 'Nganjuk, Jawa Timur, Indonesia',
     'jam'      => 'Senin - Sabtu, 08.00 - 16.00 WIB',
@@ -33,10 +32,6 @@ $urlWaAdmin = url_wa($kontak['whatsapp'], 'Halo Admin LITERIA, saya ingin bertan
                 <tr>
                     <th>Email</th>
                     <td><a href="mailto:<?= esc($kontak['email'], 'attr') ?>"><?= esc($kontak['email']) ?></a></td>
-                </tr>
-                <tr>
-                    <th>Telepon</th>
-                    <td><?= esc($kontak['telepon']) ?></td>
                 </tr>
                 <tr>
                     <th>WhatsApp</th>

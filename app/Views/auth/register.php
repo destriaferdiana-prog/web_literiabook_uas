@@ -40,7 +40,7 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input class="form-control" type="email" id="email" name="email" value="<?= esc(old('email')) ?>" maxlength="120" required>
+                    <input class="form-control" type="email" id="email" name="email" value="<?= esc(old('email')) ?>" maxlength="120" placeholder="nama@gmail.com" required>
                 </div>
                 <div class="form-group">
                     <label for="telepon">Nomor Telepon</label>
@@ -67,7 +67,7 @@
             </div>
             <div class="form-hint" id="pwError" style="color:var(--danger); margin:-8px 0 14px;"></div>
 
-           <div class="form-group">
+            <div class="form-group">
                 <label for="captcha">CAPTCHA</label>
                 <div class="captcha-box">
                     <span class="captcha-q"><?= esc($captchaSoal) ?></span>
@@ -79,7 +79,7 @@
 
             <button class="btn btn-primary btn-block" type="submit">Buat Akun</button>
         </form>
-    </div>    
+    </div>
     <p class="auth-switch">Sudah punya akun? <a href="<?= site_url('login') ?>">Login</a></p>
 </div>
 <?= $this->endSection() ?>
@@ -122,7 +122,7 @@
         reader.onload = function (e) {
             boxFoto.innerHTML = '';
             var img = document.createElement('img');
-        img.src = e.target.result;
+            img.src = e.target.result;
             boxFoto.appendChild(img);
         };
         reader.readAsDataURL(f);

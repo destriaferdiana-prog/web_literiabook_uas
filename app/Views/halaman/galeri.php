@@ -14,9 +14,11 @@
 <?php else: ?>
     <?php foreach ($galeri as $grup): ?>
         <section class="section">
-            <div class="section-head">
+            <div class="section-head gallery-head">
                 <h2><?= esc($grup['kategori']) ?></h2>
-                <a href="<?= site_url('katalog') ?>">Lihat Katalog</a>
+                <a class="btn btn-outline btn-sm" href="<?= site_url('katalog') ?>">
+                    Lihat Katalog <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
             <div class="gallery-grid">
                 <?php foreach ($grup['items'] as $item): ?>

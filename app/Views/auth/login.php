@@ -19,7 +19,7 @@
             <div class="form-group">
                 <label for="email">Email</label>
                 <input class="form-control" type="email" id="email" name="email"
-                       value="<?= esc(old('email')) ?>" placeholder="nama@email.com" required autofocus>
+                       value="<?= esc(old('email')) ?>" placeholder="nama@gmail.com" required autofocus>
             </div>
 
             <div class="form-group">
