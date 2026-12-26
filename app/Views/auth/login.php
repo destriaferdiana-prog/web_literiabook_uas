@@ -3,92 +3,63 @@
 <?= $this->section('judul') ?>Login<?= $this->endSection() ?>
 
 <?= $this->section('isi') ?>
-<style>
-    .login-wrapper {
-        max-width: 440px;
-    }
-    .login-wrapper h1 {
-        margin: 0 0 18px 0;
-        font-size: 28px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-    .login-card {
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 6px;
-        padding: 22px 24px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-    }
-    .form-group {
-        margin-bottom: 14px;
-    }
-    .form-group label {
-        display: block;
-        margin-bottom: 6px;
-        font-size: 14px;
-        font-weight: 600;
-        color: #1e293b;
-    }
-    .form-group input {
-        width: 100%;
-        padding: 9px 12px;
-        font-size: 14px;
-        border: 1px solid #cbd5e1;
-        border-radius: 4px;
-        background-color: #ffffff;
-    }
-    .form-group input:focus {
-        outline: none;
-        border-color: #0f766e;
-    }
-    .btn-masuk {
-        background-color: #0f766e;
-        color: #ffffff;
-        border: none;
-        padding: 8px 16px;
-        font-size: 14px;
-        font-weight: 600;
-        border-radius: 4px;
-        cursor: pointer;
-    }
-    .btn-masuk:hover {
-        background-color: #115e59;
-    }
-    .register-hint {
-        margin-top: 16px;
-        font-size: 14px;
-        color: #1e293b;
-    }
-    .register-hint a {
-        color: #1d4ed8;
-        text-decoration: underline;
-    }
-</style>
+<div class="auth-box">
+    <div class="auth-head">
+        <i class="bi bi-book-half"></i>
+        <h1>Selamat Datang Kembali</h1>
+        <p>Masuk ke akun LITERIA Anda.</p>
+    </div>
 
-<div class="login-wrapper">
-    <h1>Login</h1>
+    <?= view('partials/errors') ?>
 
-    <div class="login-card">
-        <form action="/login" method="post">
+    <div class="card">
+        <form action="<?= site_url('login') ?>" method="post">
             <?= csrf_field() ?>
 
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="<?= esc(old('email')) ?>" required>
+                <input class="form-control" type="email" id="email" name="email"
+                       value="<?= esc(old('email')) ?>" placeholder="nama@email.com" required autofocus>
             </div>
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+                <div class="input-icon">
+                    <input class="form-control" type="password" id="password" name="password" required>
+                    <button class="toggle-pw" type="button" data-target="password" aria-label="Tampilkan password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
             </div>
 
-            <button type="submit" class="btn-masuk">Masuk</button>
+            <div class="form-group">
+                <label for="captcha">CAPTCHA</label>
+                <div class="captcha-box">
+                    <span class="captcha-q"><?= esc($captchaSoal) ?></span>
+                    <input class="form-control" type="text" id="captcha" name="captcha" placeholder="Isi Kode" autocomplete="off" required>
+                    <a href="<?= site_url('login') ?>" title="Ganti kode"><i class="bi bi-arrow-repeat"></i> Kode baru</a>
+                </div>
+                <div class="form-hint">Ketik 5 huruf yang tampil di atas (perhatikan huruf besar dan kecil).</div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Login</button>
         </form>
     </div>
-
-    <p class="register-hint">
-        Belum punya akun? <a href="/register">Daftar</a>
-    </p>
+    <p class="auth-switch">Belum punya akun? <a href="<?= site_url('register') ?>">Register</a></p>
 </div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+    // Tombol tampilkan/sembunyikan password
+    document.querySelectorAll('.toggle-pw').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            var icon  = btn.querySelector('i');
+            var tampil = input.type === 'password';
+            input.type = tampil ? 'text' : 'password';
+            icon.className = tampil ? 'bi bi-eye-slash' : 'bi bi-eye';
+        });
+    });
+</script>
 <?= $this->endSection() ?>

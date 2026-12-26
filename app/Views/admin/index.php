@@ -1,124 +1,99 @@
-<?= $this->extend('layouts/main') ?>
+<?= $this->extend('layouts/dashboard') ?>
 
 <?= $this->section('judul') ?>Kelola Pengguna<?= $this->endSection() ?>
 
 <?= $this->section('isi') ?>
-<style>
-    .pengguna-wrapper {
-        max-width: 860px;
-    }
-    .pengguna-wrapper h1 {
-        margin: 0 0 18px 0;
-        font-size: 28px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-    .pengguna-table {
-        width: 100%;
-        border-collapse: collapse;
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 6px;
-        overflow: hidden;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-    }
-    .pengguna-table thead th {
-        background-color: #0f172a;
-        color: #ffffff;
-        text-align: left;
-        padding: 10px 14px;
-        font-size: 14px;
-        font-weight: 600;
-    }
-    .pengguna-table tbody td {
-        padding: 10px 14px;
-        font-size: 14px;
-        color: #1e293b;
-        border-top: 1px solid #e2e8f0;
-        vertical-align: middle;
-    }
-    .badge-role {
-        display: inline-block;
-        background-color: #6366f1;
-        color: #ffffff;
-        font-size: 12px;
-        font-weight: 600;
-        padding: 2px 10px;
-        border-radius: 999px;
-    }
-    .form-role {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin: 0;
-    }
-    .form-role select {
-        padding: 4px 8px;
-        border: 1px solid #cbd5e1;
-        border-radius: 4px;
-        font-size: 13px;
-        background-color: #ffffff;
-    }
-    .btn-simpan {
-        background-color: #ffffff;
-        color: #0f172a;
-        border: 1px solid #94a3b8;
-        padding: 4px 10px;
-        font-size: 12px;
-        font-weight: 600;
-        border-radius: 4px;
-        cursor: pointer;
-    }
-    .btn-simpan:hover {
-        background-color: #f1f5f9;
-    }
-</style>
+<?php
+$saya  = (int) session()->get('user_id');
+$mulai = ($pager->getCurrentPage() - 1) * $pager->getPerPage();
+?>
+<div class="page-head">
+    <div class="dash-title">
+        <h1>Kelola Pengguna</h1>
+        <p>Daftar seluruh akun di LITERIA.</p>
+    </div>
+    <a class="btn btn-primary" href="<?= site_url('admin/pengguna/tambah') ?>"><i class="bi bi-person-plus"></i> Tambah Pengguna</a>
+</div>
 
-<div class="pengguna-wrapper">
-    <h1>Kelola Pengguna</h1>
+<form class="search-bar" method="get" action="<?= site_url('admin/pengguna') ?>">
+    <input class="form-control" type="search" name="q" value="<?= esc($cari) ?>" placeholder="Cari nama atau email...">
+    <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Cari</button>
+    <?php if ($cari !== ''): ?>
+        <a class="btn btn-outline" href="<?= site_url('admin/pengguna') ?>">Reset</a>
+    <?php endif; ?>
+</form>
 
-    <table class="pengguna-table">
+<div class="table-wrap">
+    <table class="table">
         <thead>
             <tr>
-                <th style="width: 60px;">ID</th>
+                <th style="width:52px;">No</th>
+                <th style="width:64px;">Foto</th>
                 <th>Nama</th>
+                <th>Alamat</th>
                 <th>Email</th>
-                <th style="width: 110px;">Role</th>
-                <th style="width: 170px;">Ubah Role</th>
+                <th>Phone</th>
+                <th style="width:160px;">Role</th>
+                <th style="width:270px;">Aksi</th>
             </tr>
         </thead>
         <tbody>
             <?php if (! empty($users)): ?>
-                <?php foreach ($users as $row): ?>
-                    <?php
-                    $idRow    = $row['id'] ?? '';
-                    $namaRow  = $row['nama'] ?? '';
-                    $emailRow = $row['email'] ?? '';
-                    $roleRow  = $row['role'] ?? 'user';
-                    ?>
+                <?php foreach ($users as $i => $row): ?>
+                    <?php $diriSendiri = (int) $row['id'] === $saya; ?>
                     <tr>
-                        <td><?= esc($idRow) ?></td>
-                        <td><?= esc($namaRow) ?></td>
-                        <td><?= esc($emailRow) ?></td>
-                        <td><span class="badge-role"><?= esc($roleRow) ?></span></td>
+                        <td><?= $mulai + $i + 1 ?></td>
                         <td>
-                            <form action="<?= site_url('admin/pengguna/' . $idRow . '/role') ?>" method="post" class="form-role">
-                                <?= csrf_field() ?>
-                                <select name="role">
-                                    <option value="admin" <?= $roleRow === 'admin' ? 'selected' : '' ?>>admin</option>
-                                    <option value="user" <?= $roleRow === 'user' ? 'selected' : '' ?>>user</option>
-                                </select>
-                                <button type="submit" class="btn-simpan">Simpan</button>
-                            </form>
+                            <?php if (! empty($row['foto'])): ?>
+                                <img class="avatar" src="<?= base_url('uploads/profil/' . $row['foto']) ?>" alt="">
+                            <?php else: ?>
+                                <span class="avatar"><?= esc(strtoupper(mb_substr(trim($row['nama']), 0, 1))) ?></span>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <?= esc($row['nama']) ?>
+                            <?php if ($diriSendiri): ?><span class="tag-self">(Anda)</span><?php endif; ?>
+                        </td>
+                        <td class="cell-clip" title="<?= esc((string) ($row['alamat'] ?? ''), 'attr') ?>"><?= ! empty($row['alamat']) ? esc($row['alamat']) : '-' ?></td>
+                        <td class="col-email"><?= esc($row['email']) ?></td>
+                        <td class="col-phone"><?= ! empty($row['telepon']) ? esc($row['telepon']) : '-' ?></td>
+                        <td>
+                            <?php if ($diriSendiri): ?>
+                                <span class="badge"><?= esc($row['role']) ?></span>
+                            <?php else: ?>
+                                <form action="<?= site_url('admin/pengguna/' . $row['id'] . '/role') ?>" method="post" class="inline-form">
+                                    <?= csrf_field() ?>
+                                    <select class="form-control form-control-sm" name="role">
+                                        <option value="admin" <?= $row['role'] === 'admin' ? 'selected' : '' ?>>admin</option>
+                                        <option value="user" <?= $row['role'] === 'user' ? 'selected' : '' ?>>user</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-outline btn-sm">Simpan</button>
+                                </form>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <div class="aksi">
+                                <a class="btn btn-outline btn-sm" href="<?= site_url('admin/pengguna/' . $row['id'] . '/edit') ?>">Edit</a>
+                                <a class="btn btn-outline btn-sm" href="<?= site_url('admin/pengguna/' . $row['id'] . '/password') ?>"><i class="bi bi-key"></i> Reset password</a>
+                                <?php if (! $diriSendiri): ?>
+                                    <form action="<?= site_url('admin/pengguna/' . $row['id'] . '/hapus') ?>" method="post"
+                                          onsubmit="return confirm('Hapus pengguna ini? Tindakan ini tidak bisa dibatalkan.');">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="btn btn-hapus btn-sm">Hapus</button>
+                                    </form>
+                                <?php endif; ?>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach; ?>
             <?php else: ?>
-                <tr>
-                    <td colspan="5">Belum ada data pengguna.</td>
-                </tr>
+                <tr><td colspan="8">Tidak ada pengguna yang cocok.</td></tr>
             <?php endif; ?>
         </tbody>
     </table>
 </div>
+
+<?php if ($pager->getPageCount() > 1): ?>
+    <?= $pager->links() ?>
+<?php endif; ?>
 <?= $this->endSection() ?>

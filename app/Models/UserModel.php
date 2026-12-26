@@ -11,7 +11,7 @@ class UserModel extends Model
     protected $returnType       = 'array';
     // 'role' ada di sini agar seeder/admin bisa mengisinya. Form register TIDAK
     // BOLEH meneruskan input 'role' dari POST.
-    protected $allowedFields    = ['nama', 'email', 'password', 'role'];
+   protected $allowedFields    = ['nama', 'email', 'password', 'role', 'alamat', 'telepon', 'foto'];
     protected $useTimestamps    = true;
     protected $beforeInsert     = ['hashPassword'];
     protected $beforeUpdate     = ['hashPassword'];

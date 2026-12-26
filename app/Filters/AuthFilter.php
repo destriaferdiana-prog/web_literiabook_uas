@@ -14,8 +14,7 @@ class AuthFilter implements FilterInterface
             // Simpan halaman tujuan agar setelah login kembali ke sana
             session()->set('url_tujuan', current_url());
 
-            return redirect()->to('/login')->with('error', 'Silakan login terlebih
-                dahulu.');
+            return redirect()->to('/login')->with('error', 'Silakan login terlebih dahulu.');
         }
     }
 
