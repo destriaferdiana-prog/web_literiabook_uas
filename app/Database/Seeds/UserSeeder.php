@@ -25,12 +25,6 @@ class UserSeeder extends Seeder
                 'password' => 'budi12345',
                 'role'     => 'user',
             ],
-            [
-                'nama'     => 'Sari Dewi',
-                'email'    => 'sari@kampus.test',
-                'password' => 'sari12345',
-                'role'     => 'user',
-            ],
         ];
 
         foreach ($akun as $a) {
