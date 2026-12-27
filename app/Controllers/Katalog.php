@@ -13,9 +13,6 @@ class Katalog extends BaseController
         $f = [
             'q'         => trim((string) $this->request->getGet('q')),
             'kategori'  => trim((string) $this->request->getGet('kategori')),
-            'harga_min' => (string) $this->request->getGet('harga_min'),
-            'harga_max' => (string) $this->request->getGet('harga_max'),
-            'urut'      => (string) $this->request->getGet('urut'),
         ];
 
         $model = new ProductModel();
@@ -30,23 +27,7 @@ class Katalog extends BaseController
         if ($f['kategori'] !== '') {
             $model->where('categories.slug', $f['kategori']);
         }
-        if (is_numeric($f['harga_min'])) {
-            $model->where('products.harga >=', (int) $f['harga_min']);
-        }
-        if (is_numeric($f['harga_max'])) {
-            $model->where('products.harga <=', (int) $f['harga_max']);
-        }
-
-        switch ($f['urut']) {
-            case 'termurah':
-                $model->orderBy('products.harga', 'ASC');
-                break;
-            case 'termahal':
-                $model->orderBy('products.harga', 'DESC');
-                break;
-            default:
-                $model->orderBy('products.created_at', 'DESC');
-        }
+        $model->orderBy('products.created_at', 'DESC');
 
         $produk = $model->paginate(12);
 

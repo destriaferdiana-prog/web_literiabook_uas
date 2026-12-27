@@ -37,22 +37,6 @@
             <?php endforeach; ?>
         </select>
     </div>
-    <div class="form-group">
-        <label for="harga_min">Harga min (Rp)</label>
-        <input class="form-control" type="number" min="0" id="harga_min" name="harga_min" value="<?= esc($f['harga_min']) ?>">
-    </div>
-    <div class="form-group">
-        <label for="harga_max">Harga maks (Rp)</label>
-        <input class="form-control" type="number" min="0" id="harga_max" name="harga_max" value="<?= esc($f['harga_max']) ?>">
-    </div>
-    <div class="form-group">
-        <label for="urut">Urutkan</label>
-        <select class="form-control" id="urut" name="urut">
-            <option value="" <?= $f['urut'] === '' ? 'selected' : '' ?>>Terbaru</option>
-            <option value="termurah" <?= $f['urut'] === 'termurah' ? 'selected' : '' ?>>Harga termurah</option>
-            <option value="termahal" <?= $f['urut'] === 'termahal' ? 'selected' : '' ?>>Harga termahal</option>
-        </select>
-    </div>
     <div class="filter-actions">
         <button class="btn btn-primary" type="submit"><i class="bi bi-funnel"></i> Terapkan</button>
         <a class="btn btn-outline" href="<?= site_url('katalog') ?>">Reset</a>

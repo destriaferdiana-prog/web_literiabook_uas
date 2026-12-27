@@ -205,7 +205,7 @@ img { max-width: 100%; display: block; }
 .cover-ph-5 { background: linear-gradient(160deg, #F5DDE5, #F6F0E9); }
 
 /* Filter katalog */
-.filter-bar { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1.2fr auto; gap: 12px; align-items: end; margin-bottom: 18px; padding: 18px; }
+.filter-bar { display: grid; grid-template-columns: 2fr 1.2fr auto; gap: 12px; align-items: end; margin-bottom: 18px; padding: 18px; }
 .filter-bar .form-group { margin-bottom: 0; }
 .filter-actions { display: flex; gap: 8px; }
 .result-info { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
